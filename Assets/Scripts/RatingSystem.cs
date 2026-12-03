@@ -7,7 +7,7 @@ public class RatingSystem : MonoBehaviour
     public BuildingManager buildManager;
 
     [Header("Formula Settings")]
-    public float campusCapacity = 4f; // Set this to 4 in the Inspector
+    public float campusCapacity = 4f; 
     private float lastRating = -1f;
     private bool isPopping = false;
     private float popTimer = 0f;
@@ -15,16 +15,16 @@ public class RatingSystem : MonoBehaviour
     {
         if (buildManager == null || ratingText == null) return;
 
-        // 1. Calculate Total Rooms
+        
         int totalRooms = buildManager.numberOfClassrooms + buildManager.numberOfLibraries + buildManager.numberOfCanteens;
 
-        // 2. Find All Students
+        
         StudentStats[] students = FindObjectsByType<StudentStats>(FindObjectsSortMode.None);
 
         float totalHappiness = 0f;
         float averageHappiness = 0f;
 
-        // 3. Calculate Average Happiness
+       
         if (students.Length > 0)
         {
             foreach (StudentStats student in students)
@@ -35,13 +35,12 @@ public class RatingSystem : MonoBehaviour
             averageHappiness = totalHappiness / students.Length;
         }
 
-        // 4. Normalize Happiness
+    
         float normalizedHappiness = averageHappiness / 100f;
 
-        // 5. Apply the Formula
+     
         float rating = (totalRooms + normalizedHappiness) / campusCapacity;
 
-        // 6. Determine the Campus Title and Color
         string campusTitle = "";
 
         if (rating < 4f)
@@ -60,11 +59,10 @@ public class RatingSystem : MonoBehaviour
             ratingText.color = Color.green;
         }
 
-        // 7. Update the UI
+        
         ratingText.text = "Rating: " + rating.ToString("F1") + " (" + campusTitle + ")";
 
-        // --- ADD THE NEW CODE HERE ---
-        // Check if the rating has changed
+       
         if (Mathf.Abs(rating - lastRating) > 0.01f)
         {
             lastRating = rating;
@@ -72,17 +70,18 @@ public class RatingSystem : MonoBehaviour
             popTimer = 0.2f; // Pop for 0.2 seconds
         }
 
-        // Handle the pop animation
+       
         if (isPopping)
         {
             popTimer -= Time.deltaTime;
-            ratingText.transform.localScale = Vector3.one * 1.2f; // Scale up
+            ratingText.transform.localScale = Vector3.one * 1.2f; 
 
             if (popTimer <= 0)
             {
                 isPopping = false;
-                ratingText.transform.localScale = Vector3.one; // Reset to normal size
+                ratingText.transform.localScale = Vector3.one; 
             }
         }
     }
 }
+// this script uses the formula ive used in the gdd to calculate student happiness by room capacity and apply that the overall campus rating in game.

@@ -15,16 +15,16 @@ public class ClickableRoom : MonoBehaviour
         }
     }
 
-    // When the room is deleted, we put the plot back
+   
     public void DestroyAndRespawnPlot()
     {
-        // 1. Spawn the plot instantly
+        // 1. This line will spawn the plot instantly after removing the room off the campus 
         if (plotPrefab != null)
         {
             Instantiate(plotPrefab, plotPosition, plotRotation);
         }
 
-        // 2. Destroy the room
+        // 2. Destroys the room
         Destroy(gameObject);
     }
 }

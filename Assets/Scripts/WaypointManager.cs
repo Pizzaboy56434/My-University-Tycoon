@@ -30,3 +30,5 @@ public class WaypointManager : MonoBehaviour
         return null;
     }
 }
+
+// allows students and teachers to move around campus in certain pathways so they are not just standing still.

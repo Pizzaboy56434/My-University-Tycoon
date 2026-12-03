@@ -37,7 +37,7 @@ public class TeacherAI : MonoBehaviour
             return;
         }
 
-        // Check if they arrived
+        // Validation check to see if the teacher has entered the classroom
         if (agent.hasPath && !agent.pathPending && agent.remainingDistance <= agent.stoppingDistance)
         {
             Debug.Log("Teacher arrived at destination.");
@@ -59,7 +59,7 @@ public class TeacherAI : MonoBehaviour
             // Get the position of the room
             Vector3 targetPos = WaypointManager.Instance.roomWaypoints[randomRoom].position;
 
-            // Add a slight offset so they stand NEXT to the room, not inside it
+           
             targetPos += new Vector3(2f, 0, 2f);
 
             if (thoughtBubble != null) thoughtBubble.text = "I am heading to class now!";
@@ -75,7 +75,7 @@ public class TeacherAI : MonoBehaviour
             int randomPoint = Random.Range(0, WaypointManager.Instance.allWaypoints.Count);
             agent.SetDestination(WaypointManager.Instance.allWaypoints[randomPoint].position);
 
-            // After reaching the waypoint, wait a bit and then go back to a classroom
+            // After reaching the waypoint, waits 5 seconds, then go back to a classroom
             Invoke(nameof(GoToRandomClassroom), 5f);
         }
     }

@@ -19,7 +19,7 @@ public class RoomPoint : MonoBehaviour
         }
     }
 
-    // NEW: Remove the room from the list when it is deleted
+    
     void OnDestroy()
     {
         if (WaypointManager.Instance != null && hangoutSpot != null)
@@ -29,3 +29,5 @@ public class RoomPoint : MonoBehaviour
         }
     }
 }
+
+// registers rooms placed

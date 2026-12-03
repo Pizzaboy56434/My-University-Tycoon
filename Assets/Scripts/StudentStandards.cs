@@ -13,21 +13,21 @@ public class StudentStats : MonoBehaviour
 
     private BuildingManager buildManager;
 
-    // Variables to prevent popup spam
+   
     private float messageCooldown = 6f;
     private float currentCooldown = 0f;
     private float crowdCooldown = 0f;
 
     void Start()
     {
-        // 1. Randomize their standard (0=Low, 1=Medium)
+       
         int randomStandard = Random.Range(0, 2);
         standard = (StudentStandard)randomStandard;
 
-        // 2. Name the object
+        
         gameObject.name = standard.ToString() + " Standard Student";
 
-        // 3. Find the Building Manager
+        
         buildManager = FindAnyObjectByType<BuildingManager>();
 
         Debug.Log("Spawned a " + standard + " standard student.");
@@ -116,3 +116,5 @@ public class StudentStats : MonoBehaviour
         }
     }
 }
+
+// this is the student standard script, I implemented low and medium, after some time if libraries and other facilties aren't placed and there's lack of space, then students will drop out due to unhappines.

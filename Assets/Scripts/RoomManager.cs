@@ -11,7 +11,7 @@ public class RoomManager : MonoBehaviour
     public GameObject plotPrefab;
 
     [Header("References")]
-    public BuildingManager buildManager; // Drag your GameManager here
+    public BuildingManager buildManager; 
 
     private GameObject selectedRoom;
 
@@ -34,7 +34,7 @@ public class RoomManager : MonoBehaviour
     {
         if (selectedRoom != null)
         {
-            // 1. Get the room's script
+            // 1. Referencing
             ClickableRoom roomScript = selectedRoom.GetComponent<ClickableRoom>();
 
             // 2. Subtract the correct room count
@@ -66,7 +66,7 @@ public class RoomManager : MonoBehaviour
 
     public void CloseMenu()
     {
-        selectedRoom = null; // Clear the selection!
+        selectedRoom = null; // Clears the menu 
         if (menuPanel != null) menuPanel.SetActive(false);
     }
 }

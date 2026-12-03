@@ -11,13 +11,13 @@ public class PopupManager : MonoBehaviour
 
     void Awake()
     {
-        // This makes the script globally accessible
+       
         Instance = this;
     }
 
     void Start()
     {
-        // Hide the popup when the game starts
+        // Hides the popup when the game starts
         if (popupPanel != null) popupPanel.SetActive(false);
     }
 
@@ -30,7 +30,7 @@ public class PopupManager : MonoBehaviour
         StartCoroutine(ShowRoutine(message));
     }
 
-    // --- THIS IS THE MISSING FUNCTION ---
+   
     public void ForceShowMessage(string message)
     {
         if (popupPanel == null || popupText == null) return;
@@ -38,7 +38,7 @@ public class PopupManager : MonoBehaviour
         StopAllCoroutines();
         StartCoroutine(ShowRoutine(message));
     }
-    // ------------------------------------
+   
 
     IEnumerator ShowRoutine(string message)
     {

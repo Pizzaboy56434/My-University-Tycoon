@@ -52,7 +52,7 @@ public class navmesh : MonoBehaviour
 
         if (currentCooldown > 0) currentCooldown -= Time.deltaTime;
 
-        // --- 1. IF THEY ARE DOING A TASK (Studying) ---
+        
         if (isDoingTask)
         {
             taskTimer -= Time.deltaTime;
@@ -63,10 +63,10 @@ public class navmesh : MonoBehaviour
                 isDoingTask = false;
                 PickNextAssignment(); // Move to the next checklist item
             }
-            return; // Don't do the walking logic while studying
+            return; // Doesn't  do the walking logic while studying
         }
 
-        // --- 2. FRUSTRATION LOGIC ---
+       
         if (frustrationCooldown > 0) frustrationCooldown -= Time.deltaTime;
 
         if (currentTask != "" && !isDoingTask)
@@ -105,7 +105,7 @@ public class navmesh : MonoBehaviour
             }
         }
 
-        // --- 3. IF THEY ARE WALKING ---
+        
         if (!navMeshAgent.pathPending && navMeshAgent.remainingDistance <= navMeshAgent.stoppingDistance + 1.0f)
         {
             // They arrived at their destination
@@ -129,7 +129,7 @@ public class navmesh : MonoBehaviour
 
     void PickNextAssignment()
     {
-        // Check if they are hungry (Happiness below 20)
+        // Validation check if student happiness is below 20, if below 20 then go to canteen 
         if (stats != null && stats.happiness < 20f)
         {
             currentTask = "Canteen";
@@ -160,7 +160,7 @@ public class navmesh : MonoBehaviour
         }
         else
         {
-            // NEW: Don't clear currentTask here! Let the frustration logic handle it.
+            
             if (thoughtBubble != null) thoughtBubble.text = "Where is the " + currentTask + "?";
             Debug.LogWarning("Could not find a room of type: " + currentTask);
         }

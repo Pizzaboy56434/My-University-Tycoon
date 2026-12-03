@@ -4,6 +4,7 @@ using UnityEngine;
 
 public class placement : MonoBehaviour
 {
+    // References 
     public GameObject objectToPlace;
     public float gridSize = 1f;
     private GameObject ghostObject;
@@ -24,6 +25,7 @@ public class placement : MonoBehaviour
 
 
     void CreatedGhostObject()
+    // creates blank plot project
     {
         ghostObject = Instantiate(objectToPlace);
         ghostObject.GetComponent<Collider>().enabled = false;
